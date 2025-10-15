@@ -1,0 +1,36 @@
+{
+  "help": [
+    "Commandes disponibles:",
+    "whoami - A propos de moi",
+    "formation - Mon parcours",
+    "skills - Mes competences",
+    "contact - Me contacter",
+    "clear - Nettoyer le terminal"
+  ],
+  "whoami": [
+    "Cassidy - Développeur Full-Stack",
+    "Étudiant en Pré-MSc à Epitech",
+    "Basé à Marseille, France",
+    "Passionné par la IA, la Data et le développement web."
+  ],
+  "formation": [
+    "2025 - 2028 Master of Science Epitech (en cours)",
+    "Spécialisation: Développement IA/Data",
+    "2024 - 2025 La Plateforme - Bac+2 Développement Web & Web Mobile",
+    "2023 - 2024 Web@cademie by Epitech - Bac+1"
+  ],
+  "skills": [
+    "Frontend: React, React Native",
+    "Backend: Symfony, Node.js, Python",
+    "Outils: Git, Docker, Postman",
+    "Bases de données: MySQL, PostgreSQL, MongoDB",
+    "En apprentissage continu des nouvelles technos"
+  ],
+  "contact": [
+    "Pour me contacter:",
+    "Mon email: cassidyng06@gmail.com",
+    "Github: github.com/cassidy321",
+    "Linkedin: linkedin.com/in/cassidyng",
+    "N'hésitez pas à me contacter pour une alternance!!!"
+  ]
+}
