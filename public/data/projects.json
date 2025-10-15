@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Snippex",
-    "description": "Plateforme web permettant aux développeurs de centraliser , organiser et partager leurs fragments de code réutilisables. Système de recherche avancée, classiHication par technologie et interface intuitive.",
+    "description": "Plateforme web permettant aux développeurs de centraliser , organiser et partager leurs fragments de code réutilisables. Système de recherche avancée, classification par technologie et interface intuitive.",
     "image": "/screen_snippex.png",
     "technologies": ["React", "Node.js", "MongoDB", "Docker", "Git"],
     "github": "https://github.com/Cassidy321/Snippex"
@@ -10,7 +10,7 @@
   {
     "id": 2,
     "title": "Docaz",
-    "description": "Plateforme web permettant aux particuliers de publier et gérer des annonces de bien avec système de recherche avancée et messagerie intégrée. Interface responsive optimisée pour une expérience utilisateur Hluide sur tous les appareils.",
+    "description": "Plateforme web permettant aux particuliers de publier et gérer des annonces de bien avec système de recherche avancée et messagerie intégrée. Interface responsive optimisée pour une expérience utilisateur fluide sur tous les appareils.",
     "image": "/screen_docaz.png",
     "technologies": ["React", "Symfony", "MySQL", "Docker", "Git"],
     "github": "https://github.com/Cassidy321/Docaz"
