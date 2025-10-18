@@ -2,9 +2,11 @@ import { useRef } from "react"
 import emailjs from "@emailjs/browser"
 import toast from "react-hot-toast"
 import { Mail, MessageSquare, Send } from "lucide-react"
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Contact() {
     const form = useRef(null)
+    const isMobile = useIsMobile()
 
     const sendEmail = (e) => {
         e.preventDefault()
@@ -41,25 +43,29 @@ export default function Contact() {
             <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-20 left-10 w-72 h-72 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-3xl"></div>
                 <div className="absolute bottom-20 right-10 w-96 h-96 bg-gray-300/15 dark:bg-gray-600/15 rounded-full blur-3xl"></div>
-                <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"></div>
+                {!isMobile && (
+                    <>
+                        <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"></div>
 
-                <div className="absolute inset-0 opacity-30 dark:opacity-20">
-                    <div className="h-full w-full" style={{
-                        backgroundImage: 'radial-gradient(circle, #9ca3af 1px, transparent 1px)',
-                        backgroundSize: '50px 50px'
-                    }}></div>
-                </div>
+                        <div className="absolute inset-0 opacity-30 dark:opacity-20">
+                            <div className="h-full w-full" style={{
+                                backgroundImage: 'radial-gradient(circle, #9ca3af 1px, transparent 1px)',
+                                backgroundSize: '50px 50px'
+                            }}></div>
+                        </div>
 
-                <div className="absolute top-0 left-0 w-full h-full">
-                    <div className="absolute top-40 left-20 w-32 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform -rotate-45"></div>
-                    <div className="absolute bottom-40 right-32 w-40 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform rotate-45"></div>
-                    <div className="absolute top-60 right-20 w-24 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform -rotate-12"></div>
-                </div>
+                        <div className="absolute top-0 left-0 w-full h-full">
+                            <div className="absolute top-40 left-20 w-32 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform -rotate-45"></div>
+                            <div className="absolute bottom-40 right-32 w-40 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform rotate-45"></div>
+                            <div className="absolute top-60 right-20 w-24 h-0.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-700 to-transparent transform -rotate-12"></div>
+                        </div>
 
-                <div className="absolute top-32 right-40 w-3 h-3 bg-gray-400/30 dark:bg-gray-600/30 rounded-sm transform rotate-45"></div>
-                <div className="absolute bottom-48 left-32 w-4 h-4 bg-gray-400/20 dark:bg-gray-600/20 rounded-sm transform rotate-12"></div>
-                <div className="absolute top-1/3 left-48 w-2 h-2 bg-gray-400/40 dark:bg-gray-600/40 rounded-full"></div>
-                <div className="absolute bottom-1/3 right-48 w-3 h-3 bg-gray-400/25 dark:bg-gray-600/25 rounded-full"></div>
+                        <div className="absolute top-32 right-40 w-3 h-3 bg-gray-400/30 dark:bg-gray-600/30 rounded-sm transform rotate-45"></div>
+                        <div className="absolute bottom-48 left-32 w-4 h-4 bg-gray-400/20 dark:bg-gray-600/20 rounded-sm transform rotate-12"></div>
+                        <div className="absolute top-1/3 left-48 w-2 h-2 bg-gray-400/40 dark:bg-gray-600/40 rounded-full"></div>
+                        <div className="absolute bottom-1/3 right-48 w-3 h-3 bg-gray-400/25 dark:bg-gray-600/25 rounded-full"></div>
+                    </>
+                )}
             </div>
 
             <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

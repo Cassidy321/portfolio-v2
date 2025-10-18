@@ -3,8 +3,11 @@ import { faReact, faNodeJs, faDocker, faGitAlt, faSymfony, faLaravel } from '@fo
 import { faDatabase } from '@fortawesome/free-solid-svg-icons'
 import { SiMongodb, SiPostgresql } from "react-icons/si"
 import { motion } from "motion/react"
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Skills() {
+    const isMobile = useIsMobile()
+
     const allSkills = [
         { name: 'React', icon: faReact, color: '#61dafb', type: 'fontawesome' },
         { name: 'Symfony', icon: faSymfony, color: '#000', type: 'fontawesome' },
@@ -21,7 +24,6 @@ export default function Skills() {
         hidden: { opacity: 0, y: 50 },
         visible: {
             opacity: 1,
-
             y: 0,
             transition: {
                 staggerChildren: 0.08,
@@ -45,18 +47,20 @@ export default function Skills() {
             variants={containerVariants}
             viewport={{ once: true }}
         >
-            <div className="absolute inset-0 pointer-events-none">
-                <motion.div
-                    className="absolute top-1/4 right-10 w-48 h-48 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"
-                    animate={{ y: [0, -15, 0] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div
-                    className="absolute bottom-1/4 left-10 w-64 h-64 bg-gray-200/8 dark:bg-gray-600/8 rounded-full blur-3xl"
-                    animate={{ y: [0, 20, 0] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                />
-            </div>
+            {!isMobile && (
+                <div className="absolute inset-0 pointer-events-none">
+                    <motion.div
+                        className="absolute top-1/4 right-10 w-48 h-48 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"
+                        animate={{ y: [0, -15, 0] }}
+                        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <motion.div
+                        className="absolute bottom-1/4 left-10 w-64 h-64 bg-gray-200/8 dark:bg-gray-600/8 rounded-full blur-3xl"
+                        animate={{ y: [0, 20, 0] }}
+                        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                </div>
+            )}
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <motion.div
                     className="text-center mb-16"

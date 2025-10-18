@@ -4,10 +4,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faReact, faNodeJs, faDocker, faGitAlt, faSymfony } from '@fortawesome/free-brands-svg-icons'
 import { SiMongodb } from "react-icons/si"
 import { GrMysql } from "react-icons/gr"
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Projects() {
     const [projects, setProjects] = useState([])
     const [loading, setLoading] = useState(true)
+    const isMobile = useIsMobile()
 
     const techIcons = {
         'React': { icon: faReact, color: '#74C0FC', type: 'fontawesome' },
@@ -73,18 +75,20 @@ export default function Projects() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
         >
-            <div className="absolute inset-0 pointer-events-none">
-                <motion.div
-                    className="absolute top-40 left-16 w-56 h-56 bg-gray-200/15 dark:bg-gray-700/15 rounded-full blur-3xl"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <motion.div
-                    className="absolute bottom-32 right-24 w-72 h-72 bg-gray-200/10 dark:bg-gray-600/10 rounded-full blur-3xl"
-                    animate={{ y: [0, 10, 0] }}
-                    transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-                />
-            </div>
+            {!isMobile && (
+                <div className="absolute inset-0 pointer-events-none">
+                    <motion.div
+                        className="absolute top-40 left-16 w-56 h-56 bg-gray-200/15 dark:bg-gray-700/15 rounded-full blur-3xl"
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                    <motion.div
+                        className="absolute bottom-32 right-24 w-72 h-72 bg-gray-200/10 dark:bg-gray-600/10 rounded-full blur-3xl"
+                        animate={{ y: [0, 10, 0] }}
+                        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                </div>
+            )}
 
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <motion.div

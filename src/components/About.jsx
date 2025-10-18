@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion } from 'motion/react'
 import terminalCommands from '../terminalCommands.json'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function About() {
     const [history, setHistory] = useState([
@@ -8,6 +9,7 @@ export default function About() {
         'Tapez "help" pour voir les commandes disponibles.'
     ])
     const [currentInput, setCurrentInput] = useState('')
+    const isMobile = useIsMobile()
 
     const inputField = useRef(null)
     const terminalScroll = useRef(null)
@@ -55,18 +57,20 @@ export default function About() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             viewport={{ once: true }}
         >
-            <div className="absolute inset-0 pointer-events-none">
-                <motion.div
-                    className="absolute top-32 right-20 w-64 h-64 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-3xl"
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                />
-                <motion.div
-                    className="absolute bottom-40 left-32 w-80 h-80 bg-gray-300/15 dark:bg-gray-600/15 rounded-full blur-3xl"
-                    animate={{ y: [0, 15, 0] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-                />
-            </div>
+            {!isMobile && (
+                <div className="absolute inset-0 pointer-events-none">
+                    <motion.div
+                        className="absolute top-32 right-20 w-64 h-64 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-3xl"
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                    <motion.div
+                        className="absolute bottom-40 left-32 w-80 h-80 bg-gray-300/15 dark:bg-gray-600/15 rounded-full blur-3xl"
+                        animate={{ y: [0, 15, 0] }}
+                        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                </div>
+            )}
 
             <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
@@ -151,6 +155,7 @@ export default function About() {
                                 src="DSC_0104.JPG"
                                 alt="photo de profil"
                                 className="relative w-full h-full object-cover rounded-2xl shadow-xl"
+                                loading="lazy"
                             />
                         </motion.div>
 
@@ -162,7 +167,7 @@ export default function About() {
                             viewport={{ once: true }}
                         >
                             <p className="text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto">
-                                Étudiant développeur passionné par la création d’applications web modernes. En Pré-MSc à Epitech, je perfectionne mes compétences sur des projets concrets et suis à la recherche d’une alternance pour relever de nouveaux défis.
+                                Étudiant développeur passionné par la création d'applications web modernes. En Pré-MSc à Epitech, je perfectionne mes compétences sur des projets concrets et suis à la recherche d'une alternance pour relever de nouveaux défis.
                             </p>
                         </motion.div>
                     </motion.div>
