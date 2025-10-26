@@ -2,6 +2,7 @@
   "help": [
     "Commandes disponibles:",
     "whoami - A propos de moi",
+    "alternance - Les informations de mon alternance",
     "formation - Mon parcours",
     "skills - Mes competences",
     "contact - Me contacter",
@@ -32,5 +33,10 @@
     "Github: github.com/cassidy321",
     "Linkedin: linkedin.com/in/cassidyng",
     "N'hésitez pas à me contacter pour une alternance!!!"
+  ],
+  "alternance": [
+    "Je recherche une alternance dans les domaines du développement web, de l'IA ou de la data.",
+    "Ce serait pour commencer à partir de janvier 2026.",
+    "Mon rythme d'alternance est de 5 semaines en entreprise pour 2 semaines en école."
   ]
 }

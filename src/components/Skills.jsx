@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faReact, faNodeJs, faDocker, faGitAlt, faSymfony, faLaravel } from '@fortawesome/free-brands-svg-icons'
+import { faReact, faNodeJs, faDocker, faGitAlt, faSymfony, faLaravel, faPython } from '@fortawesome/free-brands-svg-icons'
 import { faDatabase } from '@fortawesome/free-solid-svg-icons'
 import { SiMongodb, SiPostgresql } from "react-icons/si"
 import { motion } from "motion/react"
@@ -12,6 +12,7 @@ export default function Skills() {
         { name: 'React', icon: faReact, color: '#61dafb', type: 'fontawesome' },
         { name: 'Symfony', icon: faSymfony, color: '#000', type: 'fontawesome' },
         { name: 'Laravel', icon: faLaravel, color: '#f55247', type: 'fontawesome' },
+        { name: 'Python', icon: faPython, color: '#3776ab', type: 'fontawesome' },
         { name: 'Node.js', icon: faNodeJs, color: '#339933', type: 'fontawesome' },
         { name: 'MongoDB', icon: SiMongodb, color: '#47a248', type: 'reacticons' },
         { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791', type: 'reacticons' },
@@ -47,20 +48,30 @@ export default function Skills() {
             variants={containerVariants}
             viewport={{ once: true }}
         >
-            {!isMobile && (
-                <div className="absolute inset-0 pointer-events-none">
-                    <motion.div
-                        className="absolute top-1/4 right-10 w-48 h-48 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"
-                        animate={{ y: [0, -15, 0] }}
-                        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <motion.div
-                        className="absolute bottom-1/4 left-10 w-64 h-64 bg-gray-200/8 dark:bg-gray-600/8 rounded-full blur-3xl"
-                        animate={{ y: [0, 20, 0] }}
-                        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                    />
+            <div className="absolute inset-0 pointer-events-none">
+                {!isMobile && (
+                    <>
+                        <motion.div
+                            className="absolute top-1/4 right-10 w-48 h-48 bg-gray-200/10 dark:bg-gray-700/10 rounded-full blur-3xl"
+                            animate={{ y: [0, -15, 0] }}
+                            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                        <motion.div
+                            className="absolute bottom-1/4 left-10 w-64 h-64 bg-gray-200/8 dark:bg-gray-600/8 rounded-full blur-3xl"
+                            animate={{ y: [0, 20, 0] }}
+                            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                    </>
+                )}
+
+                <div className="absolute inset-0 opacity-30 dark:opacity-20">
+                    <div className="h-full w-full" style={{
+                        backgroundImage: 'radial-gradient(circle, #9ca3af 1px, transparent 1px)',
+                        backgroundSize: '50px 50px'
+                    }}></div>
                 </div>
-            )}
+            </div>
+
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <motion.div
                     className="text-center mb-16"

@@ -57,20 +57,29 @@ export default function About() {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             viewport={{ once: true }}
         >
-            {!isMobile && (
-                <div className="absolute inset-0 pointer-events-none">
-                    <motion.div
-                        className="absolute top-32 right-20 w-64 h-64 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-3xl"
-                        animate={{ y: [0, -10, 0] }}
-                        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                    <motion.div
-                        className="absolute bottom-40 left-32 w-80 h-80 bg-gray-300/15 dark:bg-gray-600/15 rounded-full blur-3xl"
-                        animate={{ y: [0, 15, 0] }}
-                        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-                    />
+            <div className="absolute inset-0 pointer-events-none">
+                {!isMobile && (
+                    <>
+                        <motion.div
+                            className="absolute top-32 right-20 w-64 h-64 bg-gray-300/20 dark:bg-gray-700/20 rounded-full blur-3xl"
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                        <motion.div
+                            className="absolute bottom-40 left-32 w-80 h-80 bg-gray-300/15 dark:bg-gray-600/15 rounded-full blur-3xl"
+                            animate={{ y: [0, 15, 0] }}
+                            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                    </>
+                )}
+
+                <div className="absolute inset-0 opacity-30 dark:opacity-20">
+                    <div className="h-full w-full" style={{
+                        backgroundImage: 'radial-gradient(circle, #9ca3af 1px, transparent 1px)',
+                        backgroundSize: '50px 50px'
+                    }}></div>
                 </div>
-            )}
+            </div>
 
             <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div

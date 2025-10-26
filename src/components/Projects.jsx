@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'motion/react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGithub, faReact, faNodeJs, faDocker, faGitAlt, faSymfony } from '@fortawesome/free-brands-svg-icons'
+import { faGithub, faReact, faNodeJs, faDocker, faGitAlt, faSymfony, faLaravel, faVuejs } from '@fortawesome/free-brands-svg-icons'
 import { SiMongodb } from "react-icons/si"
 import { GrMysql } from "react-icons/gr"
 import { useIsMobile } from '../hooks/useIsMobile'
@@ -19,6 +19,9 @@ export default function Projects() {
         'Git': { icon: faGitAlt, color: '#f05133', type: 'fontawesome' },
         'Symfony': { icon: faSymfony, color: '#000', type: 'fontawesome' },
         'MySQL': { icon: GrMysql, color: '#4479a1', type: 'reacticons' },
+        'Laravel': { icon: faLaravel, color: '#f55247', type: 'fontawesome' },
+        'Vue': { icon: faVuejs, color: '#41b883', type: 'fontawesome' },
+
     }
 
     useEffect(() => {
@@ -75,20 +78,29 @@ export default function Projects() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
         >
-            {!isMobile && (
-                <div className="absolute inset-0 pointer-events-none">
-                    <motion.div
-                        className="absolute top-40 left-16 w-56 h-56 bg-gray-200/15 dark:bg-gray-700/15 rounded-full blur-3xl"
-                        animate={{ y: [0, -10, 0] }}
-                        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                    <motion.div
-                        className="absolute bottom-32 right-24 w-72 h-72 bg-gray-200/10 dark:bg-gray-600/10 rounded-full blur-3xl"
-                        animate={{ y: [0, 10, 0] }}
-                        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-                    />
+            <div className="absolute inset-0 pointer-events-none">
+                {!isMobile && (
+                    <>
+                        <motion.div
+                            className="absolute top-40 left-16 w-56 h-56 bg-gray-200/15 dark:bg-gray-700/15 rounded-full blur-3xl"
+                            animate={{ y: [0, -10, 0] }}
+                            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                        <motion.div
+                            className="absolute bottom-32 right-24 w-72 h-72 bg-gray-200/10 dark:bg-gray-600/10 rounded-full blur-3xl"
+                            animate={{ y: [0, 10, 0] }}
+                            transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+                    </>
+                )}
+
+                <div className="absolute inset-0 opacity-30 dark:opacity-20">
+                    <div className="h-full w-full" style={{
+                        backgroundImage: 'radial-gradient(circle, #9ca3af 1px, transparent 1px)',
+                        backgroundSize: '50px 50px'
+                    }}></div>
                 </div>
-            )}
+            </div>
 
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <motion.div

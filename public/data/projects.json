@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Snippex",
-    "description": "Plateforme web permettant aux développeurs de centraliser , organiser et partager leurs fragments de code réutilisables. Système de recherche avancée, classification par technologie et interface intuitive.",
+    "description": "Plateforme web permettant aux développeurs de centraliser, organiser et partager leurs fragments de code réutilisables. Système de recherche avancée, classification par technologie et interface intuitive.",
     "image": "/screen_snippex.png",
     "technologies": ["React", "Node.js", "MongoDB", "Docker", "Git"],
     "github": "https://github.com/Cassidy321/Snippex"
@@ -14,5 +14,13 @@
     "image": "/screen_docaz.png",
     "technologies": ["React", "Symfony", "MySQL", "Docker", "Git"],
     "github": "https://github.com/Cassidy321/Docaz"
+  },
+  {
+    "id": 3,
+    "title": "FindJob",
+    "description": "Plateforme web de mise en relation entre candidats et recruteurs, permettant de consulter et publier des offres d’emploi, de postuler en ligne et de gérer les candidatures facilement. Interface claire et responsive offrant une expérience fluide et intuitive pour les utilisateurs des deux profils.",
+    "image": "/coming_soon.jpg",
+    "technologies": ["Vue", "Laravel", "MySQL", "Docker", "Git"],
+    "github": ""
   }
 ]
