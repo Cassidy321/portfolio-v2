@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faXmark, faBars } from '@fortawesome/free-solid-svg-icons'
+import { faXmark, faBars, faDownload } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 import DarkModeToggle from './DarkModeToggle'
 
@@ -47,11 +47,20 @@ export default function Navbar() {
                                 <motion.span
                                     className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 group-hover:w-full"
                                 />
-
                             </motion.a>
                         ))}
                     </div>
                     <div className="hidden md:flex items-center space-x-4">
+                        <motion.a
+                            href="/CassidY_NGUYEN_Curriculum_Vitae.pdf"
+                            download
+                            className="px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 flex items-center gap-2"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                        >
+                            <FontAwesomeIcon icon={faDownload} className="w-4 h-4" />
+                            <span>CV</span>
+                        </motion.a>
                         <DarkModeToggle />
                         <motion.a
                             href="https://github.com/Cassidy321"
@@ -105,6 +114,18 @@ export default function Navbar() {
                                         {link}
                                     </motion.a>
                                 ))}
+
+                                <motion.a
+                                    href="/cv.pdf"
+                                    download
+                                    onClick={closeMenu}
+                                    className="block mx-4 px-4 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-200 text-center"
+                                    whileHover={{ scale: 1.03 }}
+                                    whileTap={{ scale: 0.98 }}
+                                >
+                                    <FontAwesomeIcon icon={faDownload} className="w-4 h-4 mr-2" />
+                                    Télécharger CV
+                                </motion.a>
 
                                 <div className="pt-4 pb-2 flex justify-center space-x-6">
                                     <DarkModeToggle />
